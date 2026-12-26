@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Makro Harian</title>
+<script>/* before the first paint, so the page never flashes the wrong theme */document.documentElement.dataset.tema=localStorage.tema||'terang'
+function skalaHalaman(){const z=+localStorage.skala||1;document.documentElement.style.zoom=z;document.documentElement.style.setProperty('--skala',z)}
+skalaHalaman()</script>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5' fill='%23de6a2a'/></svg>">
+<style>
+/* Two inks with one meaning each: orange waits for the reader, blue is already moving. */
+:root{--paper:#f4f5f7;--ink:#1e1f1e;--mid:#5f646e;--line:#d3d6dc;--soft:#b4b9c2;--field:#fff;--on:#fff;--ink2:#454952;--blue:#2457c5;--orange:#de6a2a;--orange-text:#b4531a;--sorot:#d6e3fb;color-scheme:light}
+[data-tema=abu]{--paper:#c9cdd3;--ink:#16181b;--mid:#454a53;--line:#b0b5bd;--soft:#8b919b;--field:#d9dce1;--on:#fff;--ink2:#33373e;--blue:#1b469f;--orange:#c9500f;--orange-text:#8a3608;--sorot:#aebfe2}
+[data-tema=gelap]{--paper:#111213;--ink:#f0f0ee;--mid:#a0a4ac;--line:#2b2d31;--soft:#4d5159;--field:#191a1c;--on:#111213;--ink2:#cfd1d5;--blue:#7ea4ff;--orange:#f08a4b;--orange-text:#f59d66;--sorot:#263a68;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+@view-transition{navigation:auto}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.num{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:300;letter-spacing:-.015em}
+h1{font-size:clamp(38px,5.2vw,68px);line-height:1.08;text-wrap:balance;max-width:17ch}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.15}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.small{font-size:14px;color:var(--mid)}
+.wait::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:.08em}
+
+nav{position:sticky;top:0;z-index:5;background:var(--paper);view-transition-name:nav}
+nav .wrap{display:flex;gap:36px;align-items:center;height:72px}
+nav a{font-size:15px;text-decoration:none;color:var(--mid);padding:8px 0;white-space:nowrap}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{font-weight:600}
+nav a[data-n]::after{content:attr(data-n);display:inline-block;margin-left:8px;color:var(--orange-text);font-weight:400;font-variant-numeric:tabular-nums}
+#jadwal{margin-left:auto;font-size:14px;color:var(--mid);display:flex;align-items:center;gap:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#jadwal svg{width:26px;height:18px;color:var(--blue)}
+
+main{min-height:calc(100vh/var(--skala) - 142px);padding:64px 0 40px}
+footer .wrap{display:flex;gap:40px;height:68px;align-items:center;font-size:14px}
+footer div div{display:flex;gap:18px}
+footer button{color:var(--mid);padding:6px 0}
+footer button:hover,footer [aria-pressed=true]{color:var(--ink)}
+footer [aria-pressed=true]{font-weight:600}
+main h2{font-size:clamp(34px,4vw,52px);margin-bottom:44px}
+main h2+.tabs{margin-top:-20px}
+nav .wrap{gap:28px}
+.lead{margin-top:20px;font-size:18px;color:var(--mid);text-wrap:pretty;max-width:68ch}
+main h2{margin-bottom:14px;max-width:22ch;text-wrap:balance}
+h3{font-size:24px;font-weight:300;line-height:1.25;margin:72px 0 4px}
+.ket{color:var(--mid);max-width:76ch;text-wrap:pretty}
+.ket+.ket{margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 32px;margin:36px 0 28px}
+.tabs button{color:var(--mid);padding:6px 0;border-bottom:1px solid transparent;text-align:left}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.btn{display:inline-block;border:1px solid var(--ink);border-radius:4px;padding:9px 20px;white-space:nowrap}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.tautan,.baris a{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:6px}
+.tautan:hover,.baris a:hover{text-decoration-color:currentColor}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-size:13px;fill:var(--mid);font-variant-numeric:tabular-nums}
+svg .n{font:300 38px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+svg .t{fill:var(--ink)}
+svg a circle:hover{stroke:var(--ink);stroke-width:2}
+.arti{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px;font-size:14px;color:var(--mid)}
+.arti i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.arti i.kotak{border-radius:2px}
+.empat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.empat .num{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.baris{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:4px 28px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+h3+.baris,.ket+.baris{margin-top:22px}
+.baris>:last-child:not(:nth-child(2)){text-align:right;font-variant-numeric:tabular-nums}
+.baris button{text-align:left}
+.baris button:hover{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:6px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.dua h3{margin-top:64px}
+.nilai{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+h3+.nilai,.ket+.nilai{margin-top:20px}
+.nilai>span:last-child{text-align:right;white-space:nowrap}
+.nilai .small{display:block}
+.saran{display:grid;grid-template-columns:2fr minmax(260px,1fr);gap:0 72px;padding-top:8px}
+.saran h4{font:300 34px/1.2 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;text-wrap:balance;margin-bottom:16px}
+.saran p{max-width:64ch;text-wrap:pretty}
+.saran dl{display:grid;grid-template-columns:132px 1fr;gap:14px 20px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+dt{color:var(--mid)}dd{margin:0}
+.putus{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.putus .btn{text-align:center}
+.putus textarea,.hitung input{width:100%;border:1px solid var(--soft);border-radius:4px;background:var(--field);color:inherit;padding:12px 16px;font:inherit;line-height:1.5}
+.putus textarea{height:96px;resize:vertical}
+.putus textarea::placeholder{color:var(--mid)}
+.putus .tautan{align-self:flex-start;font-size:15px}
+.hitung{display:grid;grid-template-columns:minmax(220px,1fr) 2.4fr;gap:0 72px;align-items:start;margin-top:8px}
+.hitung label span{display:block;margin-bottom:8px;color:var(--mid);font-size:14px}
+.hitung input{font-size:24px;font-weight:300}
+.hitung p{margin-top:16px}
+.banding{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+.banding th{font-weight:400;color:var(--mid);font-size:14px;text-align:right;padding:0 0 10px 24px;vertical-align:bottom}
+.banding td{border-top:1px solid var(--line);padding:16px 0 16px 24px;text-align:right;vertical-align:top}
+.banding tr>:first-child{text-align:left;padding-left:0}
+.banding .num{font-size:28px;line-height:1.1}
+.banding td.kata{font-size:14px;color:var(--mid);max-width:230px}
+.gulir{overflow-x:auto}
+input.kecil{width:120px;border:1px solid var(--soft);border-radius:4px;background:var(--field);padding:6px 10px;text-align:right}
+.nilai .titikku.small,.banding .titikku{display:inline-block}
+.banding .titikku.small{max-width:34ch}
+.sken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:40px}
+.sken>div{border-top:1px solid var(--ink);padding-top:18px}
+.sken .num{font-size:28px;line-height:1.2;margin:4px 0 14px}
+.sken ul{margin:14px 0;padding-left:18px}
+.sken p+p{margin-top:12px}
+.bagi{border-top:1px solid var(--line)}
+.bagi summary{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:20px 0;cursor:pointer;list-style:none;align-items:baseline}
+.bagi summary::-webkit-details-marker{display:none}
+.bagi summary:hover b{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:6px}
+.bagi b{font-weight:400;font-size:18px}
+.bagi .saran{padding:8px 0 40px 268px}
+.bagi .saran h4{display:none}
+.titikku::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:.08em}
+.titikku[data-ok]::before{background:none;border:1px solid var(--soft)}
+#kabar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--on);padding:16px 40px;z-index:9}
+footer .wrap{height:auto;min-height:68px;flex-wrap:wrap;gap:8px 40px;padding-top:14px;padding-bottom:14px}
+footer p{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:1100px){nav .wrap{gap:22px;overflow-x:auto}#jadwal{display:none}}
+@media(max-width:600px){.banding:has(.kecil) :is(td,th){padding-left:12px}input.kecil{width:84px;padding:6px}}
+@media(max-width:900px){.wrap{padding:0 20px}main{padding-top:40px}.empat{grid-template-columns:1fr 1fr}.dua,.saran,.hitung,.sken{grid-template-columns:minmax(0,1fr);gap:28px}.dua{gap:0}
+.baris{grid-template-columns:1fr auto}.baris>:nth-child(2){grid-column:1/-1;grid-row:2}.bagi summary{grid-template-columns:1fr;gap:4px}.bagi .saran{padding-left:0}.saran dl{grid-template-columns:1fr;gap:2px}.saran dd{margin-bottom:12px}
+h3{margin-top:52px}footer p{margin:0}.saran h4{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Halaman"><div class="wrap" id="menu"></div></nav>
+<main><div class="wrap" id="isi"></div></main>
+<footer><div class="wrap"><div id="tema" role="group" aria-label="Tema"><button data-tema-ke="terang">Terang</button><button data-tema-ke="abu">Abu</button><button data-tema-ke="gelap">Gelap</button></div>
+<div id="skala" role="group" aria-label="Ukuran"><button data-skala-ke="0.9">90%</button><button data-skala-ke="1">100%</button><button data-skala-ke="1.1">110%</button><button data-skala-ke="1.25">125%</button></div>
+<p class="small">Bahan pertimbangan. Keputusan dan kecocokan produk tetap di tangan analis.</p></div></footer>
+<p id="kabar" role="status" hidden></p>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, A = D.analisis, $ = (q) => document.querySelector(q), isi = $('#isi');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const num = (n, d = 0) => n == null ? '–' : n.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+const persen = (n, d = 2) => n == null ? '–' : num(n, d) + '%';
+const tanda = (n, d = 2) => n == null ? '–' : (n > 0 ? '+' : n < 0 ? '−' : '') + num(Math.abs(n), d);
+const tgl = (s, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(s.length > 10 ? s : s + 'T12:00').toLocaleDateString('id-ID', o);
+const jam = (s) => tgl(s, { day: 'numeric', month: 'short' }) + ', ' + s.slice(11, 16).replace(':', '.');
+const link = (u, t) => /^https:\/\//.test(u || '') ? `<a class="tautan" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+const situs = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const melemah = (p) => p == null ? '' : p > 0 ? `rupiah melemah ${persen(p)}` : p < 0 ? `rupiah menguat ${persen(-p)}` : 'tetap';
+const HURUF = { P: 'Politik', G: 'Geopolitik', E: 'Ekonomi', S: 'Sosial', T: 'Teknologi', L: 'Hukum dan aturan', En: 'Lingkungan' };
+const simpan = { get: (k, d) => { try { return JSON.parse(localStorage['makro.' + k]); } catch { return d; } }, set: (k, v) => { localStorage['makro.' + k] = JSON.stringify(v); } };
+let catatan = simpan.get('catatan', []);
+const S = simpan.get('layar', {}); // which tab was open where
+const nama = { ...D.pilihan.hedging, ...D.pilihan.investasi, ...D.pilihan.kredit };
+const meja = (id) => id in D.pilihan.hedging ? 'hedging' : id in D.pilihan.investasi ? 'investasi' : 'kredit';
+const saran = A ? [...A.rekomendasi].sort((a, b) => b.mendesak - a.mendesak) : [];
+const putusan = (id) => catatan.find((c) => c.id === id && c.analisis === A.pada);
+const belum = (m) => saran.filter((r) => (!m || meja(r.id) === m) && !putusan(r.id));
+const tenor = (b) => b >= 12 && b % 12 === 0 ? `${b / 12} tahun` : `${b} bulan`;
+const namaProduk = (r) => !r.produk ? '' : D.pilihan.produk[r.produk] + (r.produk.startsWith('sbn') ? '' : `, ${tenor(r.tenor)}`); // a bond's name already says how long
+const tab = (k, pil, kini) => `<div class="tabs" role="group">${pil.map(([v, n, b]) => `<button data-tab="${k}" data-v="${v}" aria-pressed="${v == kini}"${b ? ' class="titikku"' : ''}>${esc(n)}</button>`).join('')}</div>`;
+const lebar = () => isi.clientWidth - parseFloat(getComputedStyle(isi).paddingLeft) * 2;
+const kosong = '<p class="lead">Analisis belum ada. Angkanya sudah terisi di halaman Kurs dan Ekonomi.</p>';
+
+/* ---- pieces ---- */
+function kartuSaran(r) {
+  const p = putusan(r.id), produk = namaProduk(r);
+  return `<div class="saran" data-saran="${r.id}"><div><h4>${esc(r.tindakan)}</h4>
+  ${produk ? `<p><b>${esc(produk)}</b>${r.alternatif !== r.produk ? `. Cadangan: ${esc(D.pilihan.produk[r.alternatif])}.` : ''}</p>` : ''}
+  <p style="margin-top:12px">${esc(r.kenapa)}</p>
+  <dl><dt>Cek dulu</dt><dd>${esc(r.periksa)}</dd><dt>Rupiah menguat</dt><dd>${esc(r.kalau_menguat)}</dd><dt>Rupiah melemah</dt><dd>${esc(r.kalau_melemah)}</dd><dt>Batal kalau</dt><dd>${esc(r.batal)}</dd>
+  ${r.berita.length ? `<dt>Dasar berita</dt><dd>${r.berita.map((b) => link(b.url, b.judul)).join('<br>')}</dd>` : ''}</dl></div>
+  <div class="putus"><p class="small">${p ? `Tercatat ${esc(p.putusan.toLowerCase())}, ${jam(p.pada)}.` : 'Keputusan'}</p>
+  <textarea placeholder="Alasan, tanpa nama atau nominal nasabah" aria-label="Alasan">${esc(p?.alasan || '')}</textarea>
+  ${['Ambil', 'Tunda', 'Tolak'].map((k) => `<button class="btn" data-putus="${k}" aria-pressed="${p?.putusan === k}">${k}</button>`).join('')}
+  <button class="tautan" data-salin="internal">Salin untuk internal</button><button class="tautan" data-salin="eksternal">Salin draf untuk nasabah</button></div></div>`;
+}
+function teks(r, luar) {
+  const produk = namaProduk(r);
+  if (luar) return `${r.eksternal}\n\nData per ${tgl(D.kurs.tgl)}. Informasi ini bukan jaminan hasil; harga final mengikuti penawaran bank pada saat transaksi.`;
+  const p = putusan(r.id);
+  return [`${nama[r.id]}: ${r.tindakan}`, produk && `Produk: ${produk}. Cadangan: ${D.pilihan.produk[r.alternatif]}.`, `Alasan: ${r.kenapa}`, `Cek dulu: ${r.periksa}`, `Rupiah menguat: ${r.kalau_menguat}`,
+    `Rupiah melemah: ${r.kalau_melemah}`, `Batal kalau: ${r.batal}`, p && `Keputusan: ${p.putusan}${p.alasan ? `, ${p.alasan}` : ''}`, `USD/IDR ${num(D.kurs.kini)} (acuan ECB, ${tgl(D.kurs.tgl)})`,
+    ...r.berita.map((b) => `${b.judul} ${b.url}`)].filter(Boolean).join('\n');
+}
+/** Grey dots drift in from the left, sorted by how much they matter; the ones that matter land on the line. */
+function arusBerita() {
+  const W = Math.max(lebar(), 320), kecil = W < 700, H = 250, dasar = 160, B = D.berita.filter((b) => b.skor != null);
+  const baca = B.filter((b) => b.skor >= 70), pantau = B.filter((b) => b.skor >= 40 && b.skor < 70), lain = B.filter((b) => b.skor < 40);
+  const ujung = kecil ? W * .42 : W * .46, x1 = kecil ? W * .52 : W * .53, x2 = kecil ? W * .78 : W * .74, kol = kecil ? 4 : 7;
+  const bulat = (b, x, y, w, o = 1) => `<a href="${/^https:/.test(b.url) ? esc(b.url) : '#'}" target="_blank" rel="noopener" tabindex="-1"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.4" fill="var(--${w})" opacity="${o}"><title>${esc(b.judul)} (${esc(b.sumber)})</title></circle></a>`;
+  const acak = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const awan = lain.map((b) => { const f = Math.min(1, b.skor / 40), x = 8 + (ujung - 20) * (.12 + .88 * f) * (.75 + .25 * acak(b.id)); return bulat(b, x, dasar - (kecil ? 62 : 48) + (acak(b.id + 500) - .5) * (kecil ? 130 : 180) * (1 - .82 * x / ujung), 'mid', (.3 + .5 * f).toFixed(2)); });
+  const tumpuk = (d, x, w) => d.map((b, i) => bulat(b, x + 5 + (i % kol) * 13, dasar - 6 - Math.floor(i / kol) * 13, w));
+  const angka = (x, n, t) => `<text class="n" x="${x}" y="${dasar + 46}">${n}</text><text x="${x}" y="${dasar + 70}">${t}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${B.length} berita: ${baca.length} perlu dibaca, ${pantau.length} dipantau">${awan.join('')}<line x1="${ujung}" x2="${W}" y1="${dasar}" y2="${dasar}" stroke="var(--soft)"/>${tumpuk(baca, x1, 'orange').join('')}${tumpuk(pantau, x2, 'blue').join('')}
+  ${angka(0, lain.length, kecil ? 'Lewat saja' : 'Tidak menggerakkan rupiah')}${angka(x1, baca.length, 'Perlu dibaca')}${angka(x2, pantau.length, 'Dipantau')}</svg>`;
+}
+const skala = (a, b, x, y) => (v) => x + (v - a) / (b - a) * (y - x);
+function rapi(a, b, n = 4) { const k = 10 ** Math.floor(Math.log10((b - a) / n)), s = [1, 2, 5, 10].map((m) => m * k).find((q) => (b - a) / q <= n + 1); const r = []; for (let v = Math.ceil(a / s) * s; v <= b; v += s) r.push(v); return r; }
+function grafikKurs(n) {
+  const d = D.kurs.deret.slice(-n), W = lebar(), H = 320, v = d.map((p) => p[1]), a = Math.min(...v) * .995, b = Math.max(...v) * 1.005;
+  const X = skala(0, d.length - 1, 52, W - 60), Y = skala(a, b, H - 30, 16), jalur = d.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('');
+  const bulan = d.map((p, i) => [i, p[0]]).filter(([i, t]) => i && t.slice(0, 7) !== d[i - 1][0].slice(0, 7)), lewat = Math.ceil(bulan.length / (W / 90));
+  const titik = D.kurs.gerak.map((g) => [d.findIndex((p) => p[0] === g.sampai), g]).filter(([i]) => i >= 0);
+  return `<svg id="garis" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurs rupiah per dolar AS">${rapi(a, b).map((y) => `<line x1="52" x2="${W - 60}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="44" y="${Y(y) + 4}" text-anchor="end">${num(y)}</text>`).join('')}
+  ${bulan.filter((_, i) => i % lewat === 0).map(([i, t]) => `<text x="${X(i)}" y="${H - 6}">${tgl(t, { month: 'short', year: '2-digit' })}</text>`).join('')}
+  <path d="${jalur}" fill="none" stroke="var(--ink)" stroke-width="1.6"/>${titik.map(([i, g]) => `<circle cx="${X(i)}" cy="${Y(d[i][1])}" r="6" fill="var(--${g.persen > 0 ? 'orange' : 'blue'})"><title>${tgl(g.sampai)}: ${melemah(g.persen)}</title></circle>`).join('')}
+  <text class="t" x="${W - 52}" y="${Y(v.at(-1)) + 4}">${num(v.at(-1))}</text><g id="jarum" visibility="hidden"><line y1="16" y2="${H - 30}" stroke="var(--mid)"/><text class="t" y="12" text-anchor="middle"></text></g></svg>`;
+}
+function grafikDepan(k) {
+  const r = D.depan[k], hari = k === 'bulan1' ? 21 : 63, d = D.kurs.deret.slice(-120), W = lebar(), H = 340, kini = D.kurs.kini;
+  const a = Math.min(r.p10, ...d.map((p) => p[1])) * .995, b = Math.max(r.p90, ...d.map((p) => p[1])) * 1.005, X = skala(0, 119 + hari, 52, W - 118), Y = skala(a, b, H - 30, 14), x0 = X(119), x1 = X(119 + hari);
+  const kipas = (p, q, o) => { const t = Array.from({ length: 25 }, (_, i) => (i / 24) ** 2), g = (e) => t.map((s) => [x0 + (x1 - x0) * s, Y(kini + (e - kini) * Math.sqrt(s))]); return `<path d="M${[...g(q), ...g(p).reverse()].map((z) => z.map((c) => c.toFixed(1)).join(' ')).join('L')}Z" fill="var(--blue)" opacity="${o}"/>`; };
+  const ket = (v, t) => `<text class="t" x="${x1 + 10}" y="${Y(v) + 4}">${num(v)}<tspan fill="var(--mid)"> ${t}</tspan></text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kisaran kurs ke depan">${rapi(a, b).map((y) => `<line x1="52" x2="${x1}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="44" y="${Y(y) + 4}" text-anchor="end">${num(y)}</text>`).join('')}
+  ${kipas(r.p10, r.p90, .14)}${kipas(r.p25, r.p75, .3)}<path d="${d.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${x0}" cy="${Y(kini)}" r="4.5" fill="var(--ink)"/>
+  ${ket(r.p90, '')}${ket(r.p75, '')}${ket(r.p25, '')}${ket(r.p10, '')}<text x="${X(0)}" y="${H - 6}">${tgl(d[0][0], { day: 'numeric', month: 'short' })}</text><text x="${x0}" y="${H - 6}" text-anchor="middle">Sekarang</text><text x="${x1}" y="${H - 6}" text-anchor="middle">${k === 'bulan1' ? '1' : '3'} bulan lagi</text></svg>`;
+}
+function grafikPdb() {
+  const d = D.pdb.kuartal, W = lebar(), H = 230, s = W / d.length, Y = skala(0, Math.max(...d.map((q) => q.yoy)) * 1.15, H - 30, 10), pilih = S.kuartal in D.pdb.sumbang ? S.kuartal : d.at(-1).k;
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Pertumbuhan PDB per kuartal, persen dibanding setahun sebelumnya">${d.map((q, i) => { const ada = q.k in D.pdb.sumbang, w = Math.min(40, s * .6), x = i * s + s / 2; return `<g ${ada ? `data-tab="kuartal" data-v="${q.k}" tabindex="0" role="button" aria-pressed="${q.k === pilih}" style="cursor:pointer"` : ''}><rect x="${i * s}" y="0" width="${s}" height="${H}" fill="transparent"/><rect x="${x - w / 2}" y="${Y(q.yoy)}" width="${w}" height="${Y(0) - Y(q.yoy)}" rx="3" fill="var(--${q.k === pilih ? 'ink' : 'soft'})"/><text class="t" x="${x}" y="${Y(q.yoy) - 7}" text-anchor="middle">${num(q.yoy, s < 44 ? 1 : 2)}</text><text x="${x}" y="${H - 10}" text-anchor="middle">${s < 60 ? q.k.slice(5) + (q.k.endsWith('K1') || !i ? ` '${q.k.slice(2, 4)}` : '') : q.k}</text></g>`; }).join('')}<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)"/></svg>`;
+}
+function grafikSumbang(k) {
+  const d = D.pdb.sumbang[k], W = lebar(), kecil = W < 700, L = kecil ? 0 : 200, m = Math.max(...d.map((x) => Math.abs(x.pp))), X = skala(-m, m, L + 60, W - 90), T = kecil ? 50 : 38;
+  return `<svg viewBox="0 0 ${W} ${d.length * T}" role="img" aria-label="Sumbangan tiap komponen ke pertumbuhan ${k}, poin persen">${d.map((x, i) => { const y = i * T + (kecil ? 32 : 19), a = Math.min(X(0), X(x.pp)); return `<text class="t" x="0" y="${kecil ? y - 14 : y + 4}" style="font-size:15px">${esc(x.nama)}${x.yoy == null ? '' : kecil ? ` (tumbuh ${persen(x.yoy)})` : ''}</text><rect x="${a}" y="${y - 6}" width="${Math.abs(X(x.pp) - X(0))}" height="12" rx="3" fill="var(--${x.pp < 0 ? 'orange' : 'ink'})"/><text class="t" x="${x.pp < 0 ? a - 8 : X(x.pp) + 8}" y="${y + 4}" ${x.pp < 0 ? 'text-anchor="end"' : ''}>${tanda(x.pp)}</text>`; }).join('')}<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${d.length * T}" stroke="var(--soft)"/></svg>`;
+}
+/** A hundred dots, one for every percent of the last five years, against the forward the bank quotes. */
+function grafikPeluang(h, kutip, jual) {
+  const W = isi.clientWidth < 900 ? lebar() : lebar() * .66, d = h.gerak.slice(0, 100).map((_, i) => D.kurs.kini * (1 + (h.gerak[i] + h.gerak[i + 1]) / 200)), a = Math.min(d[0], kutip) * .998, b = Math.max(d.at(-1), kutip) * 1.002;
+  const X = skala(a, b, 8, W - 8), kotak = 12, isiKotak = {}, H = 210; let tinggi = 0;
+  const bulat = d.map((v) => { const c = Math.round(X(v) / kotak), n = isiKotak[c] = (isiKotak[c] || 0) + 1; tinggi = Math.max(tinggi, n); return [c * kotak, n, v > kutip]; });
+  const j = Math.min(11, (H - 60) / tinggi);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sebaran kurs ${tenor(h.bulan)} ke depan menurut gerak lima tahun terakhir">${bulat.map(([x, n, atas]) => `<circle cx="${x}" cy="${H - 26 - (n - .5) * j}" r="4.4" fill="var(--${atas !== jual ? 'blue' : 'soft'})"/>`).join('')}
+  <line x1="0" x2="${W}" y1="${H - 24}" y2="${H - 24}" stroke="var(--soft)"/>${rapi(a, b, W / 150).map((v) => `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${num(v)}</text>`).join('')}
+  <line x1="${X(kutip)}" x2="${X(kutip)}" y1="22" y2="${H - 24}" stroke="var(--ink)" stroke-dasharray="4 4"/><text class="t" x="${X(kutip)}" y="14" text-anchor="${X(kutip) > W - 90 ? 'end' : X(kutip) < 90 ? 'start' : 'middle'}">Forward ${num(kutip)}</text></svg>`;
+}
+const barisBerita = (b) => `<div class="baris"><span class="small">${esc(HURUF[b.huruf] || '')}<br>${jam(b.waktu)}</span><span>${link(b.url, b.judul)}<br><span class="small">${esc(b.sumber)}</span></span><span class="small">${b.arah > 0 ? 'Mendukung rupiah' : b.arah < 0 ? 'Menekan rupiah' : 'Arah belum jelas'}</span></div>`;
+const per = (s) => /^\d{4}-\d\d$/.test(s) ? tgl(s + '-01', { month: 'short', year: 'numeric' }) : tgl(s);
+const ACUAN = { bi_rate: ['BI-Rate', '%', 2], inflasi: ['Inflasi tahunan', '%', 2], sbn1: ['SBN 1 tahun', '%', 2], sbn3: ['SBN 3 tahun', '%', 2], sbn5: ['SBN 5 tahun', '%', 2], sbn10: ['SBN 10 tahun', '%', 2], cadev: ['Cadangan devisa', ' miliar USD', 1],
+  kredit: ['Pertumbuhan kredit', '%', 2], npl: ['Kredit macet (NPL)', '%', 2], tbp_lps: ['Batas bunga dijamin LPS', '%', 2], deposito: ['Bunga deposito', '%', 2], batubara: ['Batu bara acuan', ' USD/ton', 2], cpo: ['CPO', ' MYR/ton', 0], rdpu: ['Hasil reksa dana pasar uang', '%', 2], rdpt: ['Hasil reksa dana pendapatan tetap', '%', 2] };
+/** Where a figure stands: from the institution itself, confirmed by the press, disputed, or press only. */
+function status(id) {
+  const x = D.acuan[id], [, sat, d] = ACUAN[id], b = x.banding, lain = b && `${num(b.nilai, d)}${sat}, ${per(b.periode)}`;
+  return { cocok: () => ['Resmi, cocok dengan media', 1], resmi: () => ['Resmi', 1], waktu: () => [`Resmi. Media menulis ${lain}`, 1], beda: () => [`Resmi, tapi media menulis ${lain}`, 0],
+    tertinggal: () => [`Dari media. Angka resmi yang ketemu lebih lama: ${lain}`, 0], media: () => ['Dari media, belum ada angka resminya', 0] }[x.status]();
+}
+const dari = (x) => `${x.lembaga ? esc(x.lembaga) + ', ' : ''}${per(x.periode)}, ${link(x.url, situs(x.url))}`;
+const cek = (id) => { const [t, ok] = status(id); return ok ? '' : `<span class="small titikku">${t}</span>`; };
+const acuan = (id) => { const x = D.acuan[id], [n, sat, d] = ACUAN[id]; return x ? `<div class="nilai"><span>${n}<span class="small">${dari(x)}</span>${cek(id)}</span><span>${num(x.nilai, d)}${sat}</span></div>` : ''; };
+const barisAksi = (r) => `<div class="baris"><span class="small">${per(r.tgl)}<br>${esc(r.lembaga)}</span><span>${link(r.url, r.nama)}${r.outlook ? `<br><span class="small">${esc({ Stable: 'Outlook stabil', Positive: 'Outlook positif', Negative: 'Outlook negatif', 'Credit Watch with Negative Implication': 'Dipantau, bisa turun', 'Credit Watch with Positive Implication': 'Dipantau, bisa naik' }[r.outlook] || r.outlook)}</span>` : ''}</span><span>${esc(r.peringkat)}<span class="small">${r.arah < 0 ? '<br>Turun' : r.arah > 0 ? '<br>Naik' : ''}</span></span></div>`;
+// Bloomberg refuses programs and its data is licensed, so the terminal's figure is typed in by whoever holds the licence. It stays in this browser.
+const TERMINAL = [['USDIDR Curncy', 'USD/IDR', () => D.kurs.kini, 0], ['GIDN10YR Index', 'SBN 10 tahun, %', () => D.acuan.sbn10?.nilai, 2], ['IDBIRATE Index', 'BI-Rate, %', () => D.acuan.bi_rate?.nilai, 2], ['IDCPIY Index', 'Inflasi tahunan, %', () => D.acuan.inflasi?.nilai, 2], ['IDGDPY Index', 'PDB tahunan, %', () => D.pdb.kuartal.at(-1).yoy, 2],
+  ...[['USGG10YR Index', 'US Treasury 10'], ['FDTR Index', 'Bunga The Fed'], ['DXY Curncy', 'Indeks dolar'], ['CO1 Comdty', 'Minyak Brent'], ['JCI Index', 'IHSG']].map(([k, n]) => { const p = D.pasar.find((x) => x.nama.startsWith(n)); return [k, p ? p.nama + (p.satuan === '%' ? ', %' : '') : n, () => p?.nilai, 2]; })];
+const angkaId = (t) => { t = t.trim(); const r = /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.'); return /^\d+(\.\d+)?$/.test(r) ? +r : null; };
+function selisih(i, t) {
+  const [, n, f, d] = TERMINAL[i], v = f(), b = angkaId(t); if (!t.trim() || v == null) return ''; if (b == null) return 'Isi angka saja';
+  const persenan = n.endsWith('%'), x = persenan ? v - b : (v / b - 1) * 100, dekat = Math.abs(x) <= (persenan ? .05 : .5);
+  return dekat ? 'Cocok' : `<span class="titikku">Beda ${tanda(x)} ${persenan ? 'poin' : '%'}</span>`;
+}
+
+const aksi = () => D.peringkat.aksi.length ? `<h3>Keputusan peringkat terbaru</h3><p class="ket">Dibaca langsung dari situs Pefindo dan Kredit Rating Indonesia. Yang turun ditaruh di atas.</p>${[...D.peringkat.aksi].sort((a, b) => a.arah - b.arah).slice(0, 14).map(barisAksi).join('')}` : '';
+
+/* ---- pages ---- */
+const HALAMAN = {
+  '': ['Hari ini', () => {
+    const atas = belum().slice(0, 4), urut = [...D.berita].filter((x) => x.skor != null).sort((x, y) => y.skor - x.skor), b = urut.filter((x) => x.skor >= 70), ac = (k) => D.acuan[k]?.nilai, fed = D.pasar.find((p) => p.nama.startsWith('Bunga The Fed'));
+    return `<h1>${esc(A?.judul || `Rupiah ${num(D.kurs.kini)} per dolar`)}</h1><p class="lead">${esc(A?.sub || melemah(D.kurs.bulan) + ' dalam sebulan.')}</p>
+    <div style="margin-top:56px">${arusBerita()}</div><p class="arti">Satu titik, satu berita dari 72 jam terakhir. Makin ke kanan makin berpengaruh. Klik untuk membuka.</p>
+    <div class="empat"><div><div class="num">${num(D.kurs.kini)}</div><p class="small">USD/IDR, ${melemah(D.kurs.bulan)} sebulan</p></div><div><div class="num">${persen(ac('bi_rate'))}</div><p class="small">BI-Rate</p></div>
+    <div><div class="num">${persen(ac('sbn10'))}</div><p class="small">SBN 10 tahun</p></div><div><div class="num">${persen(fed?.nilai)}</div><p class="small">Bunga The Fed, batas atas</p></div></div>
+    <h3>${atas.length ? 'Putuskan duluan' : 'Semua rekomendasi sudah diputuskan'}</h3>${atas.map((r) => `<div class="baris"><span class="small">${{ hedging: 'Hedging', investasi: 'Investasi', kredit: 'Kredit' }[meja(r.id)]}</span><button class="titikku" data-buka="${r.id}">${esc(r.tindakan)}</button><span class="small">${esc(nama[r.id])}</span></div>`).join('')}
+    <h3>${b.length ? 'Perlu dibaca' : 'Tidak ada berita yang mendesak. Ini yang paling dekat'}</h3>${(b.length ? b.slice(0, 8) : urut.slice(0, 5)).map(barisBerita).join('')}`;
+  }],
+  kurs: ['Kurs', () => {
+    const n = S.rentang || 260, m = Math.max(...D.kurs.bareng.map((b) => Math.abs(b.r)));
+    return `<h2>${num(D.kurs.kini)} per dolar</h2><p class="ket">${esc(A?.kurs)}</p><p class="ket small">Kurs acuan ECB ${tgl(D.kurs.tgl)}, bukan JISDOR. ${D.kurs.jisdor ? `Pada ${per(D.kurs.jisdor.periode)}, ${link(D.kurs.jisdor.url, 'JISDOR')} ${num(D.kurs.jisdor.nilai)} dan ECB ${num(D.kurs.jisdor.ecb)}, selisih ${persen(Math.abs(D.kurs.jisdor.selisih))}.` : 'Selisihnya biasanya di bawah 0,2%.'}</p>
+    ${tab('rentang', [[65, '3 bulan'], [130, '6 bulan'], [260, '1 tahun'], [520, '2 tahun']], n)}${grafikKurs(+n)}<div class="arti"><span><i style="background:var(--orange)"></i>Gerakan besar, rupiah melemah</span><span><i style="background:var(--blue)"></i>Gerakan besar, rupiah menguat</span><span>Rupiah per dolar AS. Naik berarti rupiah melemah.</span></div>
+    <h3>Enam gerakan terbesar setahun ini</h3><p class="ket">Dihitung per lima hari kerja.</p>${D.kurs.gerak.map((g) => `<div class="baris"><span class="small">${tgl(g.dari, { day: 'numeric', month: 'short' })} – ${tgl(g.sampai, { day: 'numeric', month: 'short' })}</span><span>${g.sebab ? `${esc(g.sebab)}<br><span class="small">${link(g.url, situs(g.url))}</span>` : '<span class="small">Belum ketemu laporan yang pas tanggalnya.</span>'}</span><span>${melemah(g.persen)}</span></div>`).join('')}
+    <div class="dua"><div><h3>Mata uang lain</h3><p class="ket small">Rupiah per satu unit, perubahan sebulan</p>${D.kurs.lain.map((l) => `<div class="nilai"><span>${l.nama}</span><span>${num(l.nilai, l.nilai < 1000 ? 2 : 0)}<span class="small">${melemah(l.bulan)}</span></span></div>`).join('')}</div>
+    <div><h3>Yang bergerak bareng rupiah</h3><p class="ket small">26 minggu terakhir. 1 = selalu searah dengan naiknya dolar, −1 = selalu berlawanan, 0 = tidak berhubungan. Bukan bukti sebab.</p>${D.kurs.bareng.map((b) => `<div class="nilai"><span>${b.nama}</span><span>${tanda(b.r)}</span></div>`).join('')}</div></div>`;
+  }],
+  ekonomi: ['Ekonomi', () => {
+    const k = S.kuartal in D.pdb.sumbang ? S.kuartal : D.pdb.kuartal.at(-1).k, akhir = D.pdb.kuartal.at(-1), h = S.huruf || 'semua', ada = [...new Set(D.berita.filter((b) => b.skor >= 25).map((b) => b.huruf))].filter((x) => HURUF[x]);
+    const daftar = D.berita.filter((b) => b.skor >= 25 && (h === 'semua' || b.huruf === h)).sort((a, b) => b.skor - a.skor).slice(0, 12);
+    return `<h2>PDB tumbuh ${persen(akhir.yoy)}</h2><p class="ket">${esc(A?.pdb)}</p><p class="ket small">Persen dibanding kuartal yang sama tahun sebelumnya. Data BPS lewat IMF dan FRED${D.pdb.resmi ? `, ${Math.abs(D.pdb.resmi.nilai - akhir.yoy) < .011 ? 'cocok dengan' : `berbeda dari ${persen(D.pdb.resmi.nilai)} di`} ${link(D.pdb.resmi.url, 'rilis BPS')}` : ''}. Klik satu kuartal untuk melihat penyumbangnya.</p><div style="margin-top:36px">${grafikPdb()}</div>
+    <h3>Apa yang mendorong ${k}</h3><p class="ket">Sumbangan ke pertumbuhan, dalam poin persen. Impor mengurangi PDB.</p><div style="margin-top:24px">${grafikSumbang(k)}</div>
+    ${k === akhir.k && D.pdb.sebab?.length ? `<h3>Kenapa begitu</h3>${D.pdb.sebab.map((s) => `<div class="baris"><span>${esc(s.nama)}</span><span>${esc(s.sebab)}</span><span class="small">${link(s.url, situs(s.url))}</span></div>`).join('')}` : ''}
+    <div class="dua"><div><h3>Dalam negeri</h3>${['bi_rate', 'inflasi', 'sbn10', 'cadev', 'kredit', 'npl', 'batubara', 'cpo'].map(acuan).join('')}</div>
+    <div><h3>Global</h3>${D.pasar.map((p) => `<div class="nilai"><span>${p.nama}<span class="small">${tgl(p.tgl)}</span></span><span>${num(p.nilai, 2)}${p.satuan === '%' ? '%' : p.satuan ? ' ' + p.satuan : ''}<span class="small">${p.satuan === '%' ? tanda(p.poin) + ' poin' : tanda(p.bulan) + '%'} sebulan</span></span></div>`).join('')}</div></div>
+    ${A ? `<div class="dua"><div><h3>SBN</h3><p class="ket">${esc(A.sbn)}</p></div><div><h3>Geopolitik</h3><p class="ket">${esc(A.geopolitik)}</p></div></div>` : ''}
+    ${D.pdb.lembaga?.length ? `<h3>Proyeksi PDB dari lembaga</h3>${D.pdb.lembaga.map((l) => `<div class="baris"><span>${esc(l.tahun)}</span><span>${esc(l.nama)}<br><span class="small">${l.terbit ? `Terbit ${esc(l.terbit)}, ` : ''}${link(l.url, situs(l.url))}</span></span><span>${esc(l.angka)}%</span></div>`).join('')}` : ''}
+    <h3>Berita per bidang</h3>${tab('huruf', [['semua', 'Semua'], ...ada.map((x) => [x, HURUF[x]])], h)}${daftar.map(barisBerita).join('') || '<p class="ket">Tidak ada berita penting di bidang ini.</p>'}`;
+  }],
+  depan: ['Ke depan', () => {
+    const k = S.depan || 'bulan3', r = D.depan[k], u = r.uji, judul = ['Rupiah menguat', 'Bertahan', 'Rupiah melemah'], rentang = [`di bawah ${num(D.depan.bulan3.p25)}`, `${num(D.depan.bulan3.p25)} – ${num(D.depan.bulan3.p75)}`, `di atas ${num(D.depan.bulan3.p75)}`], peluang = ['Sekitar 1 dari 4 kejadian', 'Sekitar separuh kejadian', 'Sekitar 1 dari 4 kejadian'], j = D.depan.jejak;
+    return `<h2>${num(r.p25)} sampai ${num(r.p75)}</h2><p class="ket">Kisaran USD/IDR ${k === 'bulan1' ? 'sebulan' : 'tiga bulan'} ke depan, dihitung dari gerak rupiah lima tahun terakhir. Ini kebiasaan masa lalu, bukan ramalan: berita besar bisa membawa kurs keluar dari kisaran.</p>
+    ${tab('depan', [['bulan1', '1 bulan'], ['bulan3', '3 bulan']], k)}${grafikDepan(k)}<div class="arti"><span><i class="kotak" style="background:var(--blue);opacity:.45"></i>Separuh kejadian</span><span><i class="kotak" style="background:var(--blue);opacity:.18"></i>8 dari 10 kejadian</span><span>Rupiah per dolar AS</span></div>
+    <p class="ket" style="margin-top:28px">Diuji ke belakang: dari ${u.n} periode, kurs jatuh di kisaran tengah ${u.tengah} kali (${persen(100 * u.tengah / u.n, 0)}, seharusnya sekitar 50%) dan keluar dari kisaran lebar ${u.luar} kali (${persen(100 * u.luar / u.n, 0)}, seharusnya sekitar 20%).</p>
+    <p class="ket">${j.length ? `Tebakan sebulan yang sudah jatuh tempo: ${j.filter((x) => x.kena).length} dari ${j.length} kena.` : `Tebakan harian dicatat sejak ${tgl(D.depan.mulai)}. Yang pertama bisa dinilai 30 hari sesudahnya.`}</p>
+    ${A ? `<h3>Tiga skenario, 3 bulan</h3><div class="sken">${A.skenario.map((s, i) => `<div><p>${judul[i]}</p><div class="num">${rentang[i]}</div><p class="small">${peluang[i]}</p><p style="margin-top:14px">${esc(s.cerita)}</p><ul>${s.pemicu.map((p) => `<li>${esc(p)}</li>`).join('')}</ul><p><span class="small">Gugur kalau</span><br>${esc(s.batal)}</p><p><span class="small">Ke PDB</span><br>${esc(s.pdb)}</p></div>`).join('')}</div>` : ''}
+    ${D.agenda.length ? `<h3>Tanggal yang ditunggu</h3>${D.agenda.map((a) => `<div class="baris"><span>${tgl(a.tanggal, { weekday: 'short', day: 'numeric', month: 'short' })}</span><span>${esc(a.acara)}</span><span class="small">${link(a.url, situs(a.url))}</span></div>`).join('')}` : ''}`;
+  }],
+  hedging: ['Hedging', () => {
+    const id = S.hedging in D.pilihan.hedging ? S.hedging : 'h-importir', r = saran.find((x) => x.id === id), jual = id === 'h-eksportir', H = D.hedging, h = H.find((x) => x.bulan == S.tenor) || H[1] || H[0];
+    return `<h2>Hedging apa, berapa lama</h2><p class="ket">Pilih keadaan nasabahnya.</p>${tab('hedging', Object.entries(D.pilihan.hedging).map(([k, n]) => [k, n, A && !putusan(k)]), id)}${r ? kartuSaran(r) : kosong}
+    ${h ? `<h3>Kunci sekarang atau tunggu</h3><p class="ket">${jual ? 'Titik biru: kejadian saat mengunci forward lebih untung daripada menunggu.' : 'Titik biru: kejadian saat menunggu ternyata lebih mahal daripada mengunci forward.'} Satu titik mewakili 1% kejadian dalam lima tahun terakhir.</p>
+    ${tab('tenor', H.map((x) => [x.bulan, tenor(x.bulan)]), h.bulan)}<div class="hitung"><div><label><span>Kurs forward dari bank, rupiah per dolar</span><input id="kutip" inputmode="numeric" value="${num(h.fwd)}"></label><p id="hasil"></p><p class="small">Angka awal adalah perkiraan wajar: kurs ${num(D.kurs.kini)}, bunga rupiah ${persen(h.rp)}, bunga dolar ${persen(h.usd)}, belum termasuk margin bank. Ganti dengan harga dari treasury.</p></div><div id="peluang"></div></div>` : ''}
+    <h3>Produk</h3>${Object.entries(D.pilihan.arti).map(([k, t]) => `<div class="baris"><span>${esc(D.pilihan.produk[k])}</span><span>${esc(t)}</span><span class="small">${['ccs', 'call-spread', 'par-forward'].includes(k) ? 'Cek dulu apakah tersedia' : ''}</span></div>`).join('')}
+    <h3>Aturan yang membatasi</h3><p class="ket small">Dicek dari berita dan ringkasan produk ${tgl(D.aturan.dicek)}, belum dari teks peraturannya. Pastikan ke compliance.</p>${D.aturan.isi.map(([t, u]) => `<div class="baris"><span class="small">${link(u, situs(u))}</span><span>${esc(t)}</span></div>`).join('')}`;
+  }],
+  investasi: ['Investasi', () => {
+    const id = S.investasi in D.pilihan.investasi ? S.investasi : 'i-12', r = saran.find((x) => x.id === id), B = D.banding, lps = D.acuan.tbp_lps?.nilai;
+    const pokok = { deposito: `Dijamin LPS sampai Rp 2 miliar per bank${lps ? `, kalau bunganya tidak lebih dari ${persen(lps)}` : ''}`, sbn1: 'Dibayar negara di jatuh tempo', sbn3: 'Dibayar negara di jatuh tempo; harga bisa turun kalau dijual duluan', sbn5: 'Dibayar negara di jatuh tempo; harga bisa turun kalau dijual duluan', sbn10: 'Dibayar negara di jatuh tempo; paling goyang kalau dijual duluan', rdpu: 'Tidak dijamin; nilainya jarang turun', rdpt: 'Tidak dijamin; ikut turun waktu bunga naik' };
+    return `<h2>Mana yang hasilnya lebih baik, pokoknya aman</h2><p class="ket">Pilih berapa lama uangnya disimpan.</p>${tab('investasi', Object.entries(D.pilihan.investasi).map(([k, n]) => [k, n, A && !putusan(k)]), id)}${r ? kartuSaran(r) : kosong}
+    <h3>Perbandingan setahun</h3><p class="ket">Persen per tahun. Pajak: bunga deposito 20%, kupon obligasi 10%, reksa dana sudah bersih di tangan investor. Hasil reksa dana adalah hasil setahun lalu, bukan janji.</p>
+    ${B.length ? `<div class="gulir"><table class="banding"><thead><tr><th></th><th>Sebelum pajak</th><th>Bersih</th><th>Setelah inflasi</th><th>Harga turun kalau bunga pasar naik 1 poin</th><th style="text-align:left">Pokok</th></tr></thead><tbody>${B.map((b) => `<tr><td>${esc(b.nama)}<br><span class="small">${dari(D.acuan[b.id])}</span>${cek(b.id) && `<br>${cek(b.id)}`}</td><td>${persen(b.kotor)}</td><td class="num">${persen(b.bersih)}</td><td>${b.riil == null ? '–' : tanda(b.riil) + '%'}</td><td>${b.turun ? persen(b.turun, 1) : '–'}</td><td class="kata" style="text-align:left">${esc(pokok[b.id])}</td></tr>`).join('')}</tbody></table></div>` : kosong}
+    ${B.filter((b) => b.tahan != null).map((b) => `<p class="ket" style="margin-top:20px">${esc(b.nama)} yang dijual setelah setahun ${b.tahan > 0 ? `masih mengalahkan deposito selama imbal hasilnya naik kurang dari ${num(b.tahan, 2)} poin` : 'kalah dari deposito walau imbal hasil tidak naik'}.</p>`).join('')}
+    ${D.peringkat.negara.length ? `<h3>Peringkat utang Indonesia</h3><p class="ket">Makin rendah peringkatnya, makin tinggi imbal hasil yang diminta pembeli SBN.</p>${D.peringkat.negara.map((r) => `<div class="baris"><span>${esc(r.lembaga)}</span><span>${esc(r.alasan)}<br><span class="small">${per(r.tanggal)}, ${link(r.url, situs(r.url))}</span></span><span>${esc(r.peringkat)}<br><span class="small">Outlook ${esc(r.outlook)}</span></span></div>`).join('')}` : ''}`;
+  }],
+  kredit: ['Kredit', () => A ? `<h2>Sektor mana yang perlu dijaga</h2><p class="ket">Urut dari yang paling mendesak. Ini bacaan dari kondisi pasar, bukan penilaian debitur.</p><div style="margin-top:40px">${saran.filter((r) => meja(r.id) === 'kredit').map((r) => `<details class="bagi" id="d-${r.id}"${S.kredit === r.id ? ' open' : ''}><summary><span class="titikku"${putusan(r.id) ? ' data-ok' : ''}>${esc(nama[r.id])}</span><b>${esc(r.tindakan)}</b></summary>${kartuSaran(r)}</details>`).join('')}</div>${aksi()}` : `<h2>Kredit</h2>${kosong}${aksi()}`],
+  catatan: ['Catatan', () => `<h2>${catatan.length ? `${catatan.length} keputusan` : 'Belum ada keputusan'}</h2><p class="ket">Tersimpan di browser ini saja, tidak dikirim ke mana pun. Kalau data browser dihapus, catatan ikut hilang, jadi unduh sesekali.</p>
+    ${catatan.length ? `<p style="margin-top:24px"><button class="btn" id="unduh">Unduh CSV</button></p>${catatan.map((c, i) => `<div class="baris"><span class="small">${jam(c.pada)}<br>${esc(c.putusan)}</span><span>${esc(c.tindakan)}<br><span class="small">${esc(c.untuk)}${c.produk ? `, ${esc(c.produk)}` : ''}${c.alasan ? `. ${esc(c.alasan)}` : ''}</span></span><span>${num(c.kurs)}<br><span class="small">${D.kurs.kini === c.kurs ? 'kurs waktu itu' : `sejak itu ${melemah((D.kurs.kini / c.kurs - 1) * 100)}`}</span><br><button class="small" data-hapus="${i}">Hapus</button></span></div>`).join('')}` : ''}`],
+  sumber: ['Sumber', () => {
+    const mati = D.sumber.filter((x) => !x.ok), ada = Object.keys(ACUAN).filter((id) => D.acuan[id]), resmi = ada.filter((id) => D.acuan[id].lembaga), T = simpan.get('terminal', {});
+    return `<h2>${resmi.length} dari ${ada.length} angka acuan berasal dari lembaga resminya</h2><p class="ket">Angka resmi yang dipakai. Angka dari media ditaruh di sebelahnya sebagai pembanding, dan ditandai oranye kalau tidak cocok atau belum ada angka resminya.</p>
+    <div style="margin-top:40px">${[...ada].sort((x, y) => status(x)[1] - status(y)[1]).map((id) => { const x = D.acuan[id], [t, ok] = status(id), [n, sat, d] = ACUAN[id]; return `<div class="baris"><span>${n}</span><span><span${ok ? '' : ' class="titikku"'}>${t}</span><br><span class="small">${dari(x)}${x.langsung ? ', dibaca langsung dari halamannya' : ''}${x.banding ? `. Pembanding: ${link(x.banding.url, situs(x.banding.url))}` : ''}</span></span><span>${num(x.nilai, d)}${sat}</span></div>`; }).join('')}</div>
+    <h3>Cocokkan dengan Bloomberg</h3><p class="ket">Bloomberg menolak dibaca program dan datanya berlisensi, jadi app ini tidak mengambil angka dari sana. Kalau punya terminal, ketik angkanya di sini. Isinya tersimpan di browser ini saja. Kode terminal di bawah belum dicek di terminal.</p>
+    <div class="gulir"><table class="banding"><thead><tr><th>Angka</th><th>Di app ini</th><th>Di Bloomberg</th><th>Hasil</th></tr></thead><tbody>${TERMINAL.map(([k, n, f, d], i) => `<tr><td>${esc(n)}<br><span class="small">${k}</span></td><td>${num(f(), d)}</td><td><input class="kecil" data-terminal="${i}" inputmode="decimal" aria-label="${k} di Bloomberg" value="${esc(T.pada === D.dibuat.slice(0, 10) ? T[k] || '' : '')}"></td><td data-beda="${i}">${T.pada === D.dibuat.slice(0, 10) ? selisih(i, T[k] || '') : ''}</td></tr>`).join('')}</tbody></table></div>
+    <h3>${D.sumber.length - mati.length} dari ${D.sumber.length} sumber terbaca hari ini</h3><p class="ket">Kurs, PDB, kisaran, dan perbandingan dihitung program. Kalimatnya ditulis Claude, dan ditolak kalau memuat angka yang tidak ada di data. BI, OJK, dan LPS menolak dibaca program, jadi angkanya diambil dari hasil pencarian yang dibatasi ke situs mereka. Buka tautannya sebelum dipakai ke nasabah.</p>
+    <div style="margin-top:28px">${[...mati, ...D.sumber.filter((x) => x.ok).sort((x, y) => x.nama.localeCompare(y.nama))].map((x) => `<div class="baris"><span class="small${x.ok ? '' : ' titikku'}">${x.ok ? 'Terbaca' : 'Gagal'}</span><span>${link(x.url, x.nama)}</span><span class="small">${esc(/^\d{4}-/.test(x.sampai) ? 'sampai ' + tgl(x.sampai) : x.sampai)}</span></div>`).join('')}</div>
+    <p class="ket" style="margin-top:28px">Lembaga pemeringkat yang diakui OJK: ${link('https://ojk.go.id/id/kanal/perbankan/Pages/Lembaga-Pemeringkat-Diakui-OJK.aspx', 'daftar di situs OJK')}.</p>`; }],
+};
+
+function hitung() {
+  const e = $('#kutip'); if (!e) return;
+  const h = D.hedging.find((x) => x.bulan == S.tenor) || D.hedging[1] || D.hedging[0], k = +e.value.replace(/\D/g, ''), jual = S.hedging === 'h-eksportir';
+  if (!(k > D.kurs.kini * .7 && k < D.kurs.kini * 1.5)) { $('#hasil').textContent = 'Isi kurs penuh, misalnya ' + num(h.fwd) + '.'; $('#peluang').innerHTML = ''; return; }
+  const biaya = (k / D.kurs.kini - 1) * 100, atas = h.gerak.slice(0, 100).filter((g, i) => (g + h.gerak[i + 1]) / 2 > biaya).length;
+  $('#hasil').textContent = jual ? `Forward ini ${biaya >= 0 ? 'memberi tambahan' : 'memotong'} ${persen(Math.abs(biaya))} dibanding kurs sekarang. Di ${100 - atas}% kejadian, mengunci lebih untung daripada menunggu.`
+    : `Biaya mengunci ${persen(biaya)} dari kurs sekarang untuk ${tenor(h.bulan)}. Di ${atas}% kejadian, menunggu ternyata lebih mahal.`;
+  $('#peluang').innerHTML = grafikPeluang(h, k, jual);
+}
+const kini = () => { const h = location.hash.slice(1); return Object.hasOwn(HALAMAN, h) ? h : ''; };
+function gambar() {
+  const k = kini(), n = { hedging: 1, investasi: 1, kredit: 1 }, umur = (Date.now() - new Date(D.dibuat)) / 36e5, basi = A && A.pada.slice(0, 10) !== D.dibuat.slice(0, 10);
+  $('#menu').innerHTML = Object.entries(HALAMAN).map(([h, [t]]) => `<a href="#${h}"${h === k ? ' aria-current="page"' : ''}${n[h] && A && belum(h).length ? ` data-n="${belum(h).length}"` : ''}>${t}</a>`).join('') + `<div id="jadwal"${umur > 30 || basi ? ' class="wait"' : ''}>${umur > 30 ? 'Data lama, ' : 'Diperbarui '}${jam(D.dibuat)}${basi ? `. Analisis ${jam(A.pada)}` : ''}</div>`;
+  document.title = (k ? HALAMAN[k][0] + ' · ' : '') + 'Makro Harian';
+  isi.innerHTML = HALAMAN[k][1](); hitung();
+  for (const b of document.querySelectorAll('[data-tema-ke]')) b.setAttribute('aria-pressed', b.dataset.temaKe === document.documentElement.dataset.tema);
+  for (const b of document.querySelectorAll('[data-skala-ke]')) b.setAttribute('aria-pressed', b.dataset.skalaKe === (localStorage.skala || '1'));
+}
+let jeda; const kabar = (t) => { $('#kabar').textContent = t; $('#kabar').hidden = false; clearTimeout(jeda); jeda = setTimeout(() => ($('#kabar').hidden = true), 2600); };
+function putuskan(id, p, alasan) {
+  const r = saran.find((x) => x.id === id), i = catatan.findIndex((c) => c.id === id && c.analisis === A.pada), d = new Date(), pada = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  const c = { id, analisis: A.pada, pada, putusan: p, alasan, untuk: nama[id], tindakan: r.tindakan, produk: namaProduk(r), kurs: D.kurs.kini };
+  if (i >= 0) catatan[i] = c; else catatan.unshift(c);
+  simpan.set('catatan', catatan);
+}
+addEventListener('click', async (e) => {
+  const b = e.target.closest('button,[data-tab]'); if (!b) return; const s = b.dataset;
+  if (s.temaKe) { localStorage.tema = document.documentElement.dataset.tema = s.temaKe; gambar(); }
+  else if (s.skalaKe) { localStorage.skala = s.skalaKe; skalaHalaman(); gambar(); }
+  else if (s.tab) { S[s.tab] = s.v; simpan.set('layar', S); gambar(); document.querySelector(`[data-tab="${s.tab}"][data-v="${CSS.escape(s.v)}"]`)?.focus({ preventScroll: true }); }
+  else if (s.buka) { const m = meja(s.buka); S[m] = s.buka; simpan.set('layar', S); location.hash = m; }
+  else if (s.putus) { const k = b.closest('[data-saran]'), id = k.dataset.saran; putuskan(id, s.putus, k.querySelector('textarea').value.trim()); if (meja(id) === 'kredit') S.kredit = id; gambar(); kabar(`Tercatat: ${s.putus.toLowerCase()}.`); }
+  else if (s.salin) { const r = saran.find((x) => x.id === b.closest('[data-saran]').dataset.saran); try { await navigator.clipboard.writeText(teks(r, s.salin === 'eksternal')); kabar(s.salin === 'eksternal' ? 'Draf nasabah tersalin. Baca ulang dan cek aturan bank sebelum dikirim.' : 'Versi internal tersalin.'); } catch { kabar('Browser menolak menyalin.'); } }
+  else if (s.hapus) { if (confirm('Hapus catatan ini?')) { catatan.splice(+s.hapus, 1); simpan.set('catatan', catatan); gambar(); } }
+  else if (b.id === 'unduh') {
+    const kol = ['pada', 'putusan', 'untuk', 'tindakan', 'produk', 'alasan', 'kurs'], sel = (v) => { v = String(v ?? ''); return '"' + (/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"'; };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + [kol, ...catatan.map((c) => kol.map((k) => c[k]))].map((r) => r.map(sel).join(';')).join('\r\n')], { type: 'text/csv' })); a.download = `keputusan_${D.dibuat.slice(0, 10)}.csv`; a.click();
+  }
+});
+addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-tab]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+addEventListener('input', (e) => {
+  if (e.target.id === 'kutip') hitung();
+  const i = e.target.dataset?.terminal; if (i == null) return;
+  const hari = D.dibuat.slice(0, 10), T = simpan.get('terminal', {}); simpan.set('terminal', { ...(T.pada === hari ? T : {}), pada: hari, [TERMINAL[i][0]]: e.target.value }); // yesterday's figures would only look like a mismatch
+  $(`[data-beda="${i}"]`).innerHTML = selisih(i, e.target.value);
+});
+addEventListener('pointermove', (e) => {
+  const g = e.target.closest?.('#garis'); if (!g) { $('#jarum')?.setAttribute('visibility', 'hidden'); return; }
+  const d = D.kurs.deret.slice(-(S.rentang || 260)), r = g.getBoundingClientRect(), W = g.viewBox.baseVal.width, x = (e.clientX - r.left) / r.width * W, i = Math.max(0, Math.min(d.length - 1, Math.round((x - 52) / (W - 112) * (d.length - 1)))), X = 52 + i / (d.length - 1) * (W - 112), j = $('#jarum');
+  j.setAttribute('visibility', 'visible'); j.children[0].setAttribute('x1', X); j.children[0].setAttribute('x2', X); j.children[1].setAttribute('x', Math.max(80, Math.min(W - 80, X))); j.children[1].textContent = `${tgl(d[i][0])}: ${num(d[i][1])}`;
+});
+addEventListener('hashchange', () => { gambar(); scrollTo(0, 0); });
+let lama = innerWidth; addEventListener('resize', () => { if (innerWidth !== lama && !document.activeElement?.matches('textarea,input')) { lama = innerWidth; gambar(); } });
+gambar();
+</script>
+</body>
+</html>
